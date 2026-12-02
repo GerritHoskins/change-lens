@@ -61,7 +61,7 @@ Um Änderungen zu finden, senden wir ausgewählten Text aus Ihren Dokumenten an 
 
 Nur wenn Sie zustimmen: Die App sendet uns Ereignisse dazu, wie Sie sie nutzen, etwa welche Ansichten Sie öffnen und welche Filter Sie im Bericht verwenden. Diese gehen an unseren eigenen Server, nie an Dritte, und enthalten nie Dokumentinhalte.
 
-**Rechtsgrundlage:** Ihre Einwilligung (§ 25 Abs. 1 TDDDG und Art. 6 Abs. 1 lit. a DSGVO). Die Einstellung ist ausgeschaltet, bis Sie sie aktivieren. Sie können die Einwilligung jederzeit in der App unter [PFAD IN DEN EINSTELLUNGEN] widerrufen; die Rechtmäßigkeit der Verarbeitung bis zum Widerruf bleibt unberührt.
+**Rechtsgrundlage:** Ihre Einwilligung (§ 25 Abs. 1 TDDDG und Art. 6 Abs. 1 lit. a DSGVO). Die Einstellung ist ausgeschaltet, bis Sie sie aktivieren. Sie können die Einwilligung jederzeit in der App unter Einstellungen → Datenschutz → Nutzungsereignisse teilen widerrufen; die Rechtmäßigkeit der Verarbeitung bis zum Widerruf bleibt unberührt.
 
 ### 3.6 Feedback und Umfragefragen
 
@@ -124,7 +124,7 @@ Wir speichern und verarbeiten Ihre Daten in Deutschland. Wenn Sie sich mit Apple
 
 ## 7. Konto löschen
 
-Sie können Ihr Konto in der App unter [PFAD IN DEN EINSTELLUNGEN] löschen. Wir löschen dann Ihre Projekte, Dokumente, Vergleiche und Kontodaten, beenden Ihre Sitzungen und widerrufen eine Verbindung über „Mit Apple anmelden“. Kopien in Sicherungen laufen wie in Abschnitt 6 beschrieben ab.
+Sie können Ihr Konto in der App unter Einstellungen → Konto mit „Konto löschen“ löschen. Wir löschen dann Ihre Projekte, Dokumente, Vergleiche und Kontodaten, beenden Ihre Sitzungen und widerrufen eine Verbindung über „Mit Apple anmelden“. Kopien in Sicherungen laufen wie in Abschnitt 6 beschrieben ab.
 
 ## 8. Ihre Rechte
 

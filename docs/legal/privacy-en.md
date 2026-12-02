@@ -61,7 +61,7 @@ To find changes, we send selected text from your documents to a language model o
 
 Only if you agree: the app sends us events about how you use it, for example which screens you open and which report filters you use. These go to our own server, never to a third party, and never include document content.
 
-**Legal basis:** your consent (§ 25(1) TDDDG and Art. 6(1)(a) GDPR). The setting is off until you turn it on. You can withdraw consent at any time in the app under [SETTINGS PATH]; this does not affect processing before withdrawal.
+**Legal basis:** your consent (§ 25(1) TDDDG and Art. 6(1)(a) GDPR). The setting is off until you turn it on. You can withdraw consent at any time in the app under Settings → Privacy → Share usage events; this does not affect processing before withdrawal.
 
 ### 3.6 Feedback and survey questions
 
@@ -124,7 +124,7 @@ We store and process your data in Germany. If you choose Sign in with Apple or G
 
 ## 7. Deleting your account
 
-You can delete your account in the app under [SETTINGS PATH]. We then delete your projects, documents, comparisons and account data, end your sessions, and revoke a Sign in with Apple connection. Copies in backups expire as described in section 6.
+You can delete your account in the app under Settings → Account → Delete account. We then delete your projects, documents, comparisons and account data, end your sessions, and revoke a Sign in with Apple connection. Copies in backups expire as described in section 6.
 
 ## 8. Your rights
 
