@@ -57,7 +57,7 @@ Open, low. Each is fixed, scheduled or accepted by the owner before L22 closes:
 
 | ID | Finding |
 |---|---|
-| LR-14 | The egress proxy matches an allowed host name by reverse DNS for a raw IP address, so a compromised worker could tunnel to its own server. Fix: `dstdomain -n` in `squid.conf`, tested against the pinned image |
+| LR-14 | The egress proxy matches an allowed host name by reverse DNS for a raw IP address, so a compromised worker could tunnel to its own server. Fixed 2026-12-02: `dstdomain -n` in `squid.conf`, checked against the pinned image (row in [`review-ledger.md`](review-ledger.md)). Not on the server yet |
 | LR-15 | A failed restore test or an interrupted base backup can leave an unencrypted database copy in a local volume |
 | LR-16 | An exception outside the request and job handlers prints a full traceback, past the log scrubber |
 | LR-17 | A point-in-time restore brings back accounts and projects deleted after that time, and nothing outside the database records those deletions (data inventory, backup row) |
