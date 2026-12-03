@@ -13,6 +13,7 @@ from typing import Optional
 DEV_TENANT_ID = uuid.UUID("00000000-0000-4000-8000-000000000001")
 DEV_SUBJECT = "dev:default"
 AUTH_MODES = ("dev", "logto")
+DEV_RATE_LIMIT_KEY = "changelens-dev-only-rate-limit-key-0000"  # dev mode's default; refused in logto mode
 # Local dev defaults (I-8 S3). The running processes connect as the app role, which row-level security
 # applies to; migrations connect as the owner role; `bootstrap-roles` connects as the compose superuser.
 # Deployed configs set all three URLs and both role passwords in the environment.
@@ -113,7 +114,7 @@ class Settings:
     rate_limit_ip_per_minute: int = 20  # requests failing authentication, and POST /session
     signups_per_ip_per_day: int = 5
     trusted_proxies: tuple = ()  # proxy addresses whose X-Forwarded-For is believed
-    rate_limit_key: str = field(default="changelens-dev-only-rate-limit-key-0000", repr=False)  # HMAC key
+    rate_limit_key: str = field(default=DEV_RATE_LIMIT_KEY, repr=False)  # HMAC key
     # Per-account bounds on uploads and queued work (LR-10): one account must not keep the single worker busy
     # for everyone or fill the storage. A request over one is `429 account_limit_reached`.
     max_unparsed_versions: int = 8  # uploads the worker hasn't parsed yet; a comparison can add two
@@ -252,6 +253,12 @@ class Settings:
                 raise RuntimeError("logto mode needs " + ", ".join(missing))
             if env["CHANGELENS_LLM"].strip() == "fake":
                 raise RuntimeError("CHANGELENS_LLM=fake is refused in logto mode")
+            # LR-18. Documents and the storage credential never travel in clear text.
+            if not env["CHANGELENS_S3_ENDPOINT"].strip().startswith("https://"):
+                raise RuntimeError("CHANGELENS_S3_ENDPOINT must be an https URL in logto mode")
+            # The api runs behind a proxy: without its address every caller shares one per-address rate limit.
+            if mail and not worker and not env.get("CHANGELENS_TRUSTED_PROXIES", "").strip(" ,"):
+                raise RuntimeError("logto mode needs CHANGELENS_TRUSTED_PROXIES (the proxy's address)")
         else:
             raise RuntimeError("CHANGELENS_AUTH_MODE must be dev or logto")
         try:
@@ -311,6 +318,8 @@ def _sign_in_from_env(env) -> dict:
     # A deployment keys its rate-limit counters with its own secret (I-8 S6).
     if len(env.get("CHANGELENS_RATE_LIMIT_KEY", "")) < 32:
         raise RuntimeError("logto mode needs CHANGELENS_RATE_LIMIT_KEY (at least 32 characters)")
+    if env["CHANGELENS_RATE_LIMIT_KEY"] == DEV_RATE_LIMIT_KEY:  # it is in the repository (LR-18)
+        raise RuntimeError("CHANGELENS_RATE_LIMIT_KEY is the development key; logto mode needs its own")
     auth["rate_limit_key"] = env["CHANGELENS_RATE_LIMIT_KEY"]
     # Account deletion must reach Logto (I-8 S5): a deployment without it doesn't start.
     if not auth["logto_management_endpoint"]:
