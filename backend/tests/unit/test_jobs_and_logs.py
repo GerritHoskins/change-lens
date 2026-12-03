@@ -1,7 +1,11 @@
 """Job payload rules and log scrubbing (AC-23), without Docker."""
 import io
 import logging
+import os
+import subprocess
+import sys
 import uuid
+from pathlib import Path
 
 import pytest
 
@@ -74,3 +78,35 @@ def test_configure_logging_installs_filter_on_root():
         assert logging.getLogger("sqlalchemy.engine").level == logging.WARNING
     finally:
         logging.getLogger().removeHandler(handler)
+
+
+def _run(code, **env):
+    """A real process: what reaches its stderr when nothing catches the exception."""
+    kept = {k: v for k, v in os.environ.items() if not k.startswith("CHANGELENS_")}
+    done = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=60, env={**kept, **env},
+                          cwd=Path(__file__).parents[2])  # backend/, so `changelens` imports
+    return done.returncode, done.stdout + done.stderr
+
+
+SETUP = "from changelens.logs import configure_logging; configure_logging()\n"
+
+
+def test_an_uncaught_exception_is_one_scrubbed_line_without_its_message():
+    """LR-16: Python's own traceback printed the message, which can quote a document or a parameter."""
+    code, out = _run(SETUP + "def start():\n    raise ValueError('MARKER-CLIENT-TEXT')\nstart()")
+    assert code == 1 and "MARKER-CLIENT-TEXT" not in out and "Traceback" not in out
+    assert "CRITICAL changelens.uncaught uncaught ValueError at <string>:3 start < <string>:4 <module>" in out
+    code, out = _run(SETUP + "import threading\ndef job():\n    raise KeyError('MARKER-CLIENT-TEXT')\n"
+                     "t = threading.Thread(target=job); t.start(); t.join()")
+    assert code == 0 and "MARKER-CLIENT-TEXT" not in out and "Traceback" not in out
+    assert "uncaught KeyError at <string>:4 job" in out
+    code, out = _run("raise ValueError('MARKER-CLIENT-TEXT')")  # without the hook, for comparison
+    assert "MARKER-CLIENT-TEXT" in out and "Traceback" in out
+
+
+def test_a_wrong_setting_still_names_itself_at_startup():
+    """The settings' messages name the variable and never its value; the operator needs them."""
+    code, out = _run(SETUP + "from changelens.config import Settings; Settings.from_env()",
+                     CHANGELENS_AUTH_MODE="logto", CHANGELENS_RATE_LIMIT_KEY="short-MARKER")
+    assert code == 1 and "uncaught RuntimeError: logto mode needs CHANGELENS_RATE_LIMIT_KEY" in out
+    assert "MARKER" not in out and "Traceback" not in out
