@@ -59,9 +59,9 @@ Open, low. Each is fixed, scheduled or accepted by the owner before L22 closes:
 |---|---|
 | LR-14 | The egress proxy matches an allowed host name by reverse DNS for a raw IP address, so a compromised worker could tunnel to its own server. Fixed 2026-12-02: `dstdomain -n` in `squid.conf`, checked against the pinned image (row in [`review-ledger.md`](review-ledger.md)). Not on the server yet |
 | LR-15 | A failed restore test or an interrupted base backup can leave an unencrypted database copy in a local volume |
-| LR-16 | An exception outside the request and job handlers prints a full traceback, past the log scrubber |
+| LR-16 | An exception outside the request and job handlers prints a full traceback, past the log scrubber. Fixed 2026-12-03: one scrubbed line with the class name and where it was raised (row in [`review-ledger.md`](review-ledger.md)). Not on the server yet |
 | LR-17 | A point-in-time restore brings back accounts and projects deleted after that time, and nothing outside the database records those deletions (data inventory, backup row) |
-| LR-18 | Start-up accepts an `http://` storage endpoint, a missing trusted-proxy setting and the development rate-limit key in deployed mode |
+| LR-18 | Start-up accepts an `http://` storage endpoint, a missing trusted-proxy setting and the development rate-limit key in deployed mode. Fixed 2026-12-03: each stops the start (row in [`review-ledger.md`](review-ledger.md)). Not on the server yet |
 | LR-19 | No container but the worker (since task L32) drops capabilities or sets `no-new-privileges`; Caddy, Logto and the proxy run with image defaults; retention sees the Google secret it never uses |
 | LR-20 | A removed Logto signing key stays trusted until a token with an unknown key arrives. The incident runbook now says to restart the api after a key change |
 | LR-21 | Logto's Management API is reachable through the public address; a token protects it |

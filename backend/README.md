@@ -127,7 +127,7 @@ Authentication settings. `dev` is the default mode, and `Settings.from_env` refu
 | `CHANGELENS_LOGTO_MANAGEMENT_ENDPOINT` | `logto` mode, required: the Logto base URL, `https`, for deleting the Logto user on account deletion (I-8 S5) |
 | `CHANGELENS_LOGTO_M2M_APP_ID`, `CHANGELENS_LOGTO_M2M_APP_SECRET` | `logto` mode, required: a machine-to-machine app with the Logto Management API role. Set them for the api and the retention process |
 | `CHANGELENS_LOGTO_MANAGEMENT_RESOURCE` | optional; default `https://default.logto.app/api` (Logto OSS) |
-| `CHANGELENS_RATE_LIMIT_KEY` | `logto` mode, required, at least 32 characters: the HMAC key for the rate-limit counters (I-8 S6). `dev` mode uses a dev-only default |
+| `CHANGELENS_RATE_LIMIT_KEY` | `logto` mode, required, at least 32 characters: the HMAC key for the rate-limit counters (I-8 S6). `dev` mode uses a dev-only default, which `logto` mode refuses |
 | `CHANGELENS_EARLY_BIRD_UNSUBSCRIBE_KEY` | `logto` mode, required, at least 32 characters: the HMAC key for the early-bird list's removal links (§14). Its own value; replacing it ends every link already mailed. `dev` mode uses a dev-only default |
 
 Logto access tokens must live at most 900 s (`JwtPolicy`; set this on the API resource in Logto, D-8 C5) and be signed with RS256 (the verifier also accepts PS256 and ES256 keys, nothing else).
@@ -139,7 +139,7 @@ Optional environment variables. In `logto` mode six of them have no default: `CH
 | `CHANGELENS_DATABASE_URL` | the app role: `postgresql+psycopg://changelens_app:<dev password>@127.0.0.1:55432/changelens` |
 | `CHANGELENS_MIGRATION_DATABASE_URL` | the owner role, same host and database (migrations and `seed-dev` only) |
 | `CHANGELENS_ADMIN_DATABASE_URL` | the compose superuser (`bootstrap-roles`, `stamp-baseline`) |
-| `CHANGELENS_S3_ENDPOINT` | `http://127.0.0.1:59000` |
+| `CHANGELENS_S3_ENDPOINT` | `http://127.0.0.1:59000`. `logto` mode: required, and `https` only |
 | `CHANGELENS_S3_ACCESS_KEY` | `changelens` |
 | `CHANGELENS_S3_SECRET_KEY` | the compose dev value |
 | `CHANGELENS_S3_BUCKET` | `changelens-dev` |
@@ -154,7 +154,7 @@ Optional environment variables. In `logto` mode six of them have no default: `CH
 | `CHANGELENS_MAX_UNFINISHED_COMPARISONS` | `3` waiting, queued or running comparisons per account; detail `unfinished_comparisons` |
 | `CHANGELENS_MAX_STORED_BYTES` | `1073741824` (1 GiB) of originals per account, deleted projects included until their rows are removed; detail `stored_bytes` |
 | `CHANGELENS_MAX_CONCURRENT_UPLOADS` | `4` upload requests held in memory at once per api process, half of them for one account; over that → `429 rate_limited` |
-| `CHANGELENS_TRUSTED_PROXIES` | empty; comma-separated proxy IPs whose `X-Forwarded-For` is believed (the right-most entry that isn't a trusted proxy is the client) |
+| `CHANGELENS_TRUSTED_PROXIES` | empty, and in `logto` mode required for the api (retention and the worker read no client address); comma-separated proxy IPs whose `X-Forwarded-For` is believed (the right-most entry that isn't a trusted proxy is the client) |
 | `CHANGELENS_EARLY_BIRD_PER_IP_PER_DAY` | `5` requests to `POST /early-bird` per client per UTC day; a client is an IPv4 address or an IPv6 /64 network (§14) |
 | `CHANGELENS_EARLY_BIRD_MAILS_PER_ADDRESS_PER_DAY` | `3` confirmation mails to one address per UTC day (a `+tag` doesn't make a new address) |
 | `CHANGELENS_EARLY_BIRD_MAILS_PER_HOUR`, `CHANGELENS_EARLY_BIRD_MAILS_PER_DAY` | `30` and `200`: confirmation mails to all addresses together, per hour and per UTC day |

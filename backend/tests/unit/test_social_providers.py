@@ -202,7 +202,7 @@ def test_social_settings_come_from_the_environment(monkeypatch):
            "CHANGELENS_LOGTO_AUDIENCE": "https://api.example.test",
            "CHANGELENS_LOGTO_JWKS_URL": "https://auth.example.test/oidc/jwks",
            "CHANGELENS_LOGTO_MANAGEMENT_ENDPOINT": "https://auth.example.test", "CHANGELENS_LOGTO_M2M_APP_ID": "a",
-           "CHANGELENS_LOGTO_M2M_APP_SECRET": "s", "CHANGELENS_RATE_LIMIT_KEY": "k" * 40,
+           "CHANGELENS_LOGTO_M2M_APP_SECRET": "s", "CHANGELENS_RATE_LIMIT_KEY": "k" * 40, "CHANGELENS_TRUSTED_PROXIES": "172.30.0.2",
            "CHANGELENS_DATABASE_URL": "postgresql+psycopg://changelens_app:pw@postgres:5432/changelens",
            "CHANGELENS_S3_ENDPOINT": "https://s3.example.test", "CHANGELENS_S3_ACCESS_KEY": "a",
            "CHANGELENS_S3_SECRET_KEY": "s", "CHANGELENS_S3_BUCKET": "b", "CHANGELENS_LLM": "ionos",

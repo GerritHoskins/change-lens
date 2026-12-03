@@ -23,7 +23,7 @@ from changelens.api.app import create_app
 from changelens.api.auth import current_principal
 from changelens.auth.jwks import JwksKeyHolder, JwksUnavailable
 from changelens.auth.jwt_verifier import JwtPolicy
-from changelens.config import NOT_FOR_THE_WORKER, Settings
+from changelens.config import DEV_RATE_LIMIT_KEY, NOT_FOR_THE_WORKER, Settings
 from changelens.domain import TenantRepo
 from changelens.domain.models import AccountOnboarding, ConsentEvent, Membership, User
 from changelens.storage import MemoryObjectStore
@@ -265,11 +265,13 @@ DEPLOYED = {"CHANGELENS_DATABASE_URL": "postgresql+psycopg://changelens_app:app-
             "CHANGELENS_LLM": "ionos"}
 ENV = {"CHANGELENS_ENV": None, "CHANGELENS_AUTH_MODE": None, "CHANGELENS_DEV_TOKEN": None,
        "CHANGELENS_LOGTO_ISSUER": None, "CHANGELENS_LOGTO_AUDIENCE": None, "CHANGELENS_LOGTO_JWKS_URL": None,
-       **dict.fromkeys(DEPLOYED), **dict.fromkeys(EARLY_BIRD_ENV), "CHANGELENS_SMTP_PORT": None}
+       **dict.fromkeys(DEPLOYED), **dict.fromkeys(EARLY_BIRD_ENV), "CHANGELENS_SMTP_PORT": None,
+       "CHANGELENS_TRUSTED_PROXIES": None, "CHANGELENS_RATE_LIMIT_KEY": None}
 LOGTO = {"CHANGELENS_AUTH_MODE": "logto", "CHANGELENS_LOGTO_ISSUER": ISSUER, "CHANGELENS_LOGTO_AUDIENCE": AUDIENCE,
          "CHANGELENS_LOGTO_JWKS_URL": JWKS_URL, "CHANGELENS_LOGTO_MANAGEMENT_ENDPOINT": "https://auth.example.test",
          "CHANGELENS_LOGTO_M2M_APP_ID": "m2m-app", "CHANGELENS_LOGTO_M2M_APP_SECRET": "m2m-secret-0123456789",
-         "CHANGELENS_RATE_LIMIT_KEY": "rate-limit-key-for-tests-0123456789", **DEPLOYED, **EARLY_BIRD_ENV}
+         "CHANGELENS_RATE_LIMIT_KEY": "rate-limit-key-for-tests-0123456789", "CHANGELENS_TRUSTED_PROXIES": "172.30.0.2",
+         **DEPLOYED, **EARLY_BIRD_ENV}
 
 
 def _env(monkeypatch, values):
@@ -321,6 +323,33 @@ def test_a_deployment_without_its_own_database_storage_or_model_does_not_start(m
     message = str(raised.value)
     assert name in message
     assert not any(secret in message for secret in DEPLOYED.values())  # names only, never a value
+
+
+@pytest.mark.parametrize("values, name", [
+    ({"CHANGELENS_S3_ENDPOINT": "http://s3.example.test"}, "CHANGELENS_S3_ENDPOINT"),
+    ({"CHANGELENS_S3_ENDPOINT": "s3.example.test"}, "CHANGELENS_S3_ENDPOINT"),
+    ({"CHANGELENS_TRUSTED_PROXIES": None}, "CHANGELENS_TRUSTED_PROXIES"),
+    ({"CHANGELENS_TRUSTED_PROXIES": " , "}, "CHANGELENS_TRUSTED_PROXIES"),
+    ({"CHANGELENS_RATE_LIMIT_KEY": DEV_RATE_LIMIT_KEY}, "CHANGELENS_RATE_LIMIT_KEY"),
+])
+def test_a_deployment_refuses_clear_text_storage_no_proxy_address_and_the_development_key(monkeypatch, values, name):
+    """LR-18: each of these started before, with documents in clear text or one rate limit for everybody."""
+    _env(monkeypatch, {**LOGTO, **values})
+    with pytest.raises(RuntimeError, match=name) as raised:
+        Settings.from_env()
+    assert DEV_RATE_LIMIT_KEY not in str(raised.value)
+
+
+def test_retention_and_the_worker_start_without_a_proxy_address(monkeypatch):
+    """Only the api reads client addresses; retention shares its file, the worker has its own."""
+    _env(monkeypatch, {**LOGTO, "CHANGELENS_TRUSTED_PROXIES": None})
+    assert Settings.from_env(mail=False).trusted_proxies == ()
+    worker = {**dict.fromkeys(NOT_FOR_THE_WORKER), **DEPLOYED, "CHANGELENS_AUTH_MODE": "logto"}
+    _env(monkeypatch, worker)
+    assert Settings.from_env(worker=True).trusted_proxies == ()
+    _env(monkeypatch, {**worker, "CHANGELENS_S3_ENDPOINT": "http://s3.example.test"})
+    with pytest.raises(RuntimeError, match="CHANGELENS_S3_ENDPOINT"):
+        Settings.from_env(worker=True)
 
 
 def test_a_deployment_refuses_the_fake_model(monkeypatch):

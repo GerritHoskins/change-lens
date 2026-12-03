@@ -261,7 +261,7 @@ Make each a start-up error in `logto` mode; `dev` mode keeps its defaults.
 
 **Verification:**
 - [x] Backend unit: one new test per variable in `tests/unit/test_guard_logto.py` (or a new `test_settings_deployed.py`)
-- [ ] Backend integration suite still green
+- [x] Backend integration suite still green (the `backend-integration` workflow has passed on `main` since; last seen 2026-12-02 on pull request 103)
 
 **Built 2026-11-17.** `CHANGELENS_DATABASE_URL` is required too (six names, `DEPLOYED_REQUIRED` in `config.py`). Unit suite 884 passed. Not done: the integration suite (Docker was off; CI runs it on push). Before the next deploy, check that `/etc/changelens/changelens.env` sets all six.
 
@@ -278,7 +278,7 @@ without a token and Caddy proxies them. Turn all three off in `logto` mode and n
 
 **Verification:**
 - [x] Backend unit: a new case for each mode (in `tests/unit/test_guard_logto.py`, which has both modes' helpers)
-- [ ] Manual after L10: `curl -s -o /dev/null -w '%{http_code}' https://api.pixeltronic.dev/openapi.json` prints 404
+- [x] Manual after L10: `curl -s -o /dev/null -w '%{http_code}' https://api.pixeltronic.dev/openapi.json` prints 404 (2026-11-17 with L10, and again 2026-12-03; `/docs` answers 404 too)
 
 **Built 2026-11-17 (not deployed).**
 
@@ -432,7 +432,7 @@ already checks every push (the audit of 2026-11-17 missed it).
 
 **Verification:**
 - [x] The `dependency-audit` workflow is green on GitHub (commit `2245bc7`: production pins clean, the report-only step lists the 42, 42 and 17 advisories)
-- [ ] Dependabot's first run on `main` finds `changelens.Dockerfile` and `compose.yaml` (not checkable before the merge)
+- [x] Dependabot's first run on `main` finds `changelens.Dockerfile` and `compose.yaml` (pull requests 98 and 101, opened 2026-12-01, change exactly these two files)
 
 **Built 2026-11-17.** The audit tool is hash-pinned in `scripts/ci/requirements-audit.txt` (pip-audit 2.10.1, 29 wheels).
 Findings on 2026-11-17:
@@ -478,7 +478,7 @@ the deployed system, and write the incident-response runbook with the 72-hour Ar
 **Acceptance criteria:**
 - [x] A findings list with severities; no high-severity finding is open (2026-11-18, for the scope built that day; Phase 4 features are reviewed when they exist)
 - [ ] `docs/incident-runbook.md` exists and names who is notified, by when, and where the evidence is kept (drafted 2026-11-18; the authority's name and the contact address come with L23, and it is not rehearsed)
-- [ ] D-9's dependency on I-16 and I-19 in 05 is rewritten for the launch scope
+- [x] D-9's dependency on I-16 and I-19 in 05 is rewritten for the launch scope (2026-12-03: D-9 depends on I-13; the review is repeated when I-16 and I-19 are built)
 
 **Verification:**
 - [ ] Owner sign-off recorded in 06; `./scripts/ci.ps1` passes
