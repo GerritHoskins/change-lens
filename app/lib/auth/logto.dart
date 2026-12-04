@@ -8,6 +8,7 @@ import 'dart:convert';
 import 'dart:math';
 
 import 'package:crypto/crypto.dart';
+import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter/services.dart';
 import 'package:flutter_web_auth_2/flutter_web_auth_2.dart';
 import 'package:http/http.dart' as http;
@@ -30,10 +31,23 @@ class AuthConfig {
   static AuthConfig? fromEnvironment() {
     const appId = String.fromEnvironment('CHANGELENS_LOGTO_APP_ID');
     if (appId.isEmpty) return null;
-    return const AuthConfig(
+    return checked(const AuthConfig(
       apiBase: String.fromEnvironment('CHANGELENS_API', defaultValue: 'https://api.pixeltronic.dev'),
       logtoEndpoint: String.fromEnvironment('CHANGELENS_LOGTO', defaultValue: 'https://auth.pixeltronic.dev'),
-      appId: appId);
+      appId: appId), release: kReleaseMode);
+  }
+
+  /// A release build sends tokens and documents over https only (LR-28): one built with another address
+  /// stops at start. Debug and profile builds may use a development server on the local network.
+  static AuthConfig checked(AuthConfig config, {required bool release}) {
+    bool https(String address) {
+      final uri = Uri.tryParse(address);
+      return uri != null && uri.scheme == 'https' && uri.host.isNotEmpty;
+    }
+    if (release && !(https(config.apiBase) && https(config.logtoEndpoint))) {
+      throw StateError('A release build needs https addresses for the API and for sign-in.');
+    }
+    return config;
   }
 }
 

@@ -15,6 +15,17 @@ Map<String, dynamic> body(http.Request r) => jsonDecode(r.body) as Map<String, d
 
 void main() {
   group('Logto client', () {
+    test('a release build refuses server addresses that are not https (LR-28)', () {
+      const lan = AuthConfig(apiBase: 'http://192.168.1.20:8000', logtoEndpoint: 'https://auth.test', appId: 'a');
+      const plainSignIn = AuthConfig(apiBase: 'https://api.test', logtoEndpoint: 'http://auth.test', appId: 'a');
+      const noScheme = AuthConfig(apiBase: 'api.test', logtoEndpoint: 'https://auth.test', appId: 'a');
+      for (final unsafe in [lan, plainSignIn, noScheme]) {
+        expect(() => AuthConfig.checked(unsafe, release: true), throwsStateError);
+        expect(AuthConfig.checked(unsafe, release: false), same(unsafe)); // a development server on the LAN
+      }
+      expect(AuthConfig.checked(config, release: true), same(config));
+    });
+
     test('PKCE S256 matches RFC 7636 appendix B', () {
       expect(pkceChallenge('dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk'),
         'E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM');
