@@ -69,9 +69,9 @@ Open, low. Each is fixed, scheduled or accepted by the owner before L22 closes:
 | LR-23 | Google and Apple sign-in create accounts while registration is described as off (O-21). Owner's intent decides |
 | LR-24 | Android: the app-switcher cover depends on timing; nothing sets `FLAG_SECURE` or disables the recents screenshot |
 | LR-25 | The sign-in redirect uses a custom scheme, so a malicious Android app could imitate the app's sign-in. PKCE and the state check stop plain code theft |
-| LR-26 | A request that times out but succeeds on the server is shown as a definite failure (consent, account deletion) |
+| LR-26 | A request that times out but succeeds on the server is shown as a definite failure (consent, account deletion). Fixed 2026-12-04: a request that ran out of time says it couldn't be confirmed (row in [`review-ledger.md`](review-ledger.md)). Not in a device build yet |
 | LR-27 | 03a P10 says documents are cleared from memory when the app goes to the background; the app only shows the cover |
-| LR-28 | The iOS build carries the local-network allowance and its usage text for the development server; release builds don't check that the server addresses are `https` |
+| LR-28 | The iOS build carries the local-network allowance and its usage text for the development server; release builds don't check that the server addresses are `https`. Second half fixed 2026-12-04: a release build with another address stops at start (`AuthConfig.checked` in `app/lib/auth/logto.dart`, tested as a function in `app/test/auth_session_test.dart`, not in a release build). Still open: the local-network allowance and its usage text in the iOS build |
 | LR-29 | The model-written explanation, shown as a finding's headline, is checked only for numbers and removal words, so text in the newer brief can steer its wording |
 | LR-30 | A sentence that occurs twice and loses one copy produces no finding and no unexplained difference; the block counts as moved |
 | LR-31 | Text drawn as vector outlines or as an annotation on a page that has a text layer is neither read nor warned about |
