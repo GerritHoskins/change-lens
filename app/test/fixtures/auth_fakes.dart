@@ -1,5 +1,6 @@
 // Fakes for I-18: Logto (authorize + token endpoints), the API's `POST /session`, `/me/onboarding`,
 // `/me/consent` (D-18) and `DELETE /me`, the system browser and the native Google and Apple sheets. No test reaches a network.
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:changelens/auth/logto.dart';
@@ -42,6 +43,7 @@ class FakeServer {
   };
   int providerStatus = 200;
   int deleteStatus = 204;
+  bool deleteTimesOut = false; // the answer never arrives in time (LR-26)
   // Usage-events consent (D-18 tier B): the answer for [policyVersion]; null until answered.
   bool? consent;
   String policyVersion = '2026-11-13';
@@ -122,6 +124,7 @@ class FakeServer {
       return _json(_consentBody());
     }
     if (path == '/me' && r.method == 'DELETE') {
+      if (deleteTimesOut) throw TimeoutException('no answer in time');
       return deleteStatus >= 300 ? _json({'code': 'unavailable'}, deleteStatus) : http.Response('', deleteStatus);
     }
     if (path == '/projects') {

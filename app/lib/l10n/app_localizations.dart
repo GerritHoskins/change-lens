@@ -1820,6 +1820,12 @@ abstract class AppLocalizations {
   /// **'The account wasn\'t deleted. Check your connection and try again.'**
   String get deleteAccountFailed;
 
+  /// No description provided for @deleteAccountUnconfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t confirm that the account was deleted. Check your connection and try again.'**
+  String get deleteAccountUnconfirmed;
+
   /// No description provided for @deletingAccount.
   ///
   /// In en, this message translates to:
@@ -2065,6 +2071,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your answer wasn\'t saved. Check your connection and try again.'**
   String get consentSaveFailed;
+
+  /// No description provided for @consentSaveUnconfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t confirm that your answer was saved. Check your connection and try again.'**
+  String get consentSaveUnconfirmed;
 
   /// No description provided for @historyLead.
   ///

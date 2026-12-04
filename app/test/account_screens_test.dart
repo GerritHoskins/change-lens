@@ -205,6 +205,19 @@ void main() {
     await tapKey(tester, 'delete-account');
     await tapKey(tester, 'confirm-delete-account');
     expect(find.byKey(const Key('delete-account-error')), findsOneWidget);
+    expect(find.textContaining("wasn't deleted"), findsOneWidget);
+  });
+
+  testWidgets('Account deletion that runs out of time does not claim the account still exists (LR-26)', (tester) async {
+    final h = await pumpGate(tester, stored: true, onboarding: {'completed': true, 'step': null});
+    h.server.deleteTimesOut = true;
+    await tapKey(tester, 'projects-menu');
+    await tapKey(tester, 'account');
+    await tapKey(tester, 'delete-account');
+    await tapKey(tester, 'confirm-delete-account');
+    expect(find.byKey(const Key('delete-account-error')), findsOneWidget);
+    expect(find.textContaining("couldn't confirm that the account was deleted"), findsOneWidget);
+    expect(find.textContaining("wasn't deleted"), findsNothing);
   });
 
   testWidgets('Sign-out from the account screen returns to sign-in', (tester) async {

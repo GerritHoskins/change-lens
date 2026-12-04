@@ -5,6 +5,8 @@
 //
 // FLAGGED: `GET`/`PUT /me/consent` exist (Task 2; [AccountConsent]). The gate routes here only with
 // `CHANGELENS_CONSENT=true` ([Services.consentFlow]), off until the I-20 legal review of the texts.
+import 'dart:async' show TimeoutException;
+
 import 'package:flutter/material.dart';
 
 import '../design/calm_actions.dart';
@@ -31,15 +33,17 @@ class ConsentScreen extends StatefulWidget {
 }
 
 class _ConsentScreenState extends State<ConsentScreen> {
-  bool saving = false, failed = false;
+  bool saving = false, failed = false, unconfirmed = false; // unconfirmed: it ran out of time (LR-26)
 
   Future<void> _answer(bool allow) async {
     final l = AppLocalizations.of(context);
-    setState(() { saving = true; failed = false; });
+    setState(() { saving = true; failed = false; unconfirmed = false; });
     calmAnnounce(context, l.saving);
     try {
       await widget.consent.answer(allow);
       if (mounted) widget.onDone();
+    } on TimeoutException {
+      if (mounted) setState(() => failed = unconfirmed = true);
     } on Exception {
       if (mounted) setState(() => failed = true);
     } finally {
@@ -60,7 +64,8 @@ class _ConsentScreenState extends State<ConsentScreen> {
         Text(l.consentDefault, style: text.bodyLarge?.copyWith(color: CalmColors.of(context).muted)),
         if (failed) Padding(padding: const EdgeInsets.only(top: 20),
           child: Semantics(liveRegion: true,
-            child: CalmWarning(key: const Key('consent-error'), text: l.consentSaveFailed))),
+            child: CalmWarning(key: const Key('consent-error'),
+              text: unconfirmed ? l.consentSaveUnconfirmed : l.consentSaveFailed))),
       ])),
       bottomNavigationBar: SafeArea(child: Padding(padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
         // "Don't allow" comes first, as on the artboard: refusing is never the harder answer to reach.
