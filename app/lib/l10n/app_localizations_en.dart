@@ -1040,6 +1040,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The account wasn\'t deleted. Check your connection and try again.';
 
   @override
+  String get deleteAccountUnconfirmed =>
+      'We couldn\'t confirm that the account was deleted. Check your connection and try again.';
+
+  @override
   String get deletingAccount => 'Deleting…';
 
   @override
@@ -1182,6 +1186,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get consentSaveFailed =>
       'Your answer wasn\'t saved. Check your connection and try again.';
+
+  @override
+  String get consentSaveUnconfirmed =>
+      'We couldn\'t confirm that your answer was saved. Check your connection and try again.';
 
   @override
   String get historyLead =>

@@ -5,6 +5,8 @@
 // Imprint) wait for the reviewed I-20 texts and a link opener; they are not built.
 // On iOS the account section also says how the Keychain protects the stored sign-in, read back from
 // the system (task L29). The line is in release builds too: the L25 inspection reads it there.
+import 'dart:async' show TimeoutException;
+
 import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter/material.dart';
 
@@ -42,12 +44,17 @@ class SettingsScreen extends StatefulWidget {
 
 class _SettingsScreenState extends State<SettingsScreen> {
   bool deleting = false, deleteFailed = false, consentSaving = false, consentFailed = false;
+  // The request ran out of time: the server may have done it all the same, so the message doesn't say
+  // it didn't (LR-26).
+  bool deleteUnconfirmed = false, consentUnconfirmed = false;
   late final Future<KeychainProtection?> protection = widget.keychainProtection();
 
   Future<void> _setConsent(bool allow) async {
-    setState(() { consentSaving = true; consentFailed = false; });
+    setState(() { consentSaving = true; consentFailed = false; consentUnconfirmed = false; });
     try {
       await widget.consent!.answer(allow);
+    } on TimeoutException {
+      if (mounted) setState(() => consentFailed = consentUnconfirmed = true);
     } on Exception {
       if (mounted) setState(() => consentFailed = true);
     } finally {
@@ -71,10 +78,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ),
     );
     if (confirmed != true || !mounted) return;
-    setState(() { deleting = true; deleteFailed = false; });
+    setState(() { deleting = true; deleteFailed = false; deleteUnconfirmed = false; });
     try {
       // On success the session signs out and the app returns to sign-in with a notice.
       await widget.session.deleteAccount();
+    } on TimeoutException {
+      if (mounted) setState(() { deleting = false; deleteFailed = deleteUnconfirmed = true; });
     } on Exception {
       if (mounted) setState(() { deleting = false; deleteFailed = true; });
     }
@@ -129,7 +138,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
           child: Text(l.deleteAccountIntro, style: text.bodySmall)),
         if (deleteFailed) Padding(padding: const EdgeInsets.only(top: 16),
           child: Semantics(liveRegion: true,
-            child: CalmWarning(key: const Key('delete-account-error'), text: l.deleteAccountFailed))),
+            child: CalmWarning(key: const Key('delete-account-error'),
+              text: deleteUnconfirmed ? l.deleteAccountUnconfirmed : l.deleteAccountFailed))),
         // Debug and profile builds only: the access token's lifetime for deploy/ionos E (never the token).
         if (!kReleaseMode && widget.session.accessTokenLifetime != null) Padding(
           padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
@@ -164,7 +174,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
               thumbColor: Theme.of(context).switchTheme.thumbColor,
               onChanged: consentSaving ? null : _setConsent)))),
           if (consentFailed) Padding(padding: const EdgeInsets.only(top: 16), child: Semantics(liveRegion: true,
-            child: CalmWarning(key: const Key('usage-events-error'), text: l.consentSaveFailed))),
+            child: CalmWarning(key: const Key('usage-events-error'),
+              text: consentUnconfirmed ? l.consentSaveUnconfirmed : l.consentSaveFailed))),
         ],
       ])),
     );

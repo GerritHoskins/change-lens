@@ -2,6 +2,8 @@
 // cancel announced without a banner, an error replacing the chips), the expired-session sheet over the
 // current screen (draft kept; another account resets), the linkDone announcement, Settings, and the
 // gated consent screen. Widget tests with fakes; not device evidence.
+import 'dart:async';
+
 import 'package:changelens/auth/session.dart';
 import 'package:changelens/l10n/app_localizations.dart';
 import 'package:changelens/design/calm_theme.dart';
@@ -230,6 +232,13 @@ void main() {
       await tester.tap(find.byKey(const Key('usage-events')));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('usage-events-error')), findsOneWidget);
+      expect(find.textContaining("wasn't saved"), findsOneWidget);
+      // Out of time: the server may have saved it, so the message doesn't say it didn't (LR-26).
+      consent.timeOut = true;
+      await tester.tap(find.byKey(const Key('usage-events')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining("couldn't confirm that your answer was saved"), findsOneWidget);
+      expect(find.textContaining("wasn't saved"), findsNothing);
     });
   });
 
@@ -258,6 +267,12 @@ void main() {
       await tester.tap(find.byKey(const Key('consent-allow')));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('consent-error')), findsOneWidget);
+      expect(find.textContaining("wasn't saved"), findsOneWidget);
+      expect(done, 0);
+      consent.timeOut = true; // the server may have saved it (LR-26)
+      await tester.tap(find.byKey(const Key('consent-allow')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining("couldn't confirm that your answer was saved"), findsOneWidget);
       expect(done, 0);
     });
   });
@@ -266,11 +281,12 @@ void main() {
 class FakeConsent extends ChangeNotifier implements UsageConsent {
   @override
   bool? allowed;
-  bool fail = false;
+  bool fail = false, timeOut = false;
   final answers = <bool>[];
 
   @override
   Future<void> answer(bool allow) async {
+    if (timeOut) throw TimeoutException('no answer in time');
     if (fail) throw Exception('offline');
     answers.add(allow);
     allowed = allow;
