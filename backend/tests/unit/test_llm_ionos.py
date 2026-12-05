@@ -242,6 +242,22 @@ def test_metered_auth_rejection_releases_hold_without_retry(status):
     assert len(seen) == 1 and meter.total == 0
 
 
+@pytest.mark.parametrize("status", [400, 404, 413, 422, 429])
+def test_a_request_the_provider_refuses_releases_its_hold(status):
+    """LR-32: refused before the model ran, so it costs nothing; holds alone must not reach a spend cap."""
+    llm, seen = adapter([httpx.Response(status, json={"error": "refused"})])
+    meter = CostMeter(Decimal("0.02"))
+    with pytest.raises(LlmUnavailable) as e:
+        MeteredLlm(llm, meter).structured("ChangeFindings", "s", ["a"])
+    assert e.value.reason == f"http_{status}" and e.value.cost_known
+    assert len(seen) == 1 and meter.total == 0
+    # Usage the provider does report on such an answer is still charged.
+    llm, _ = adapter([reply("", status=status)])
+    with pytest.raises(LlmUnavailable):
+        MeteredLlm(llm, meter).structured("ChangeFindings", "s", ["a"])
+    assert meter.actual == Decimal("0.00024") and meter.reserved == 0
+
+
 def test_actual_usage_above_estimate_is_recorded_and_stops_further_attempts():
     llm, seen = adapter([reply("{", usage=(100_000, 4096))])
     meter = CostMeter(Decimal("0.02"))
