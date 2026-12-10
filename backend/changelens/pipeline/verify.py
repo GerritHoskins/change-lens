@@ -126,9 +126,12 @@ def block_diff(earlier: ParsedDocument, later: ParsedDocument) -> tuple[list[Evi
     """(changed, presentation-only) visible blocks. A block whose text, ignoring list markers and
     case, is also on the other side only moved or was reformatted; it is not a change.
 
-    Which blocks changed never depends on their order: a block without a counterpart cannot be in an
-    equal run. So over `MAX_DIFF_WORK` the changed blocks are still exact, and only the
-    presentation-only list is left empty."""
+    Copies count (LR-30): a text that is on one side more often than on the other has that many
+    blocks without a counterpart, and they are changes. The last such copies are the ones named.
+
+    Which texts changed, and how many blocks of each, never depends on their order. So over
+    `MAX_DIFF_WORK` the changed blocks are the same, except that with a repeated text another copy
+    of it may be the one named, and only the presentation-only list is left empty."""
     a = [b for b in earlier.blocks if not b.hidden]
     b = [x for x in later.blocks if not x.hidden]
     changed, moved = [], []
@@ -137,17 +140,34 @@ def block_diff(earlier: ParsedDocument, later: ParsedDocument) -> tuple[list[Evi
     in_b = Counter(norm_b)
     equal_pairs = sum(n * in_b[text] for text, n in Counter(norm_a).items())
     if equal_pairs * min(len(a), len(b)) > MAX_DIFF_WORK:
-        for side, blocks, other in (("earlier", a, right), ("later", b, left)):
-            changed += [Evidence(side, blk.locator, blk.text) for blk in blocks if not other[_loose(blk.text)]]
+        for side, blocks, own, other in (("earlier", a, left, right), ("later", b, right, left)):
+            spare = _without_counterpart(blocks, own, other)
+            changed += [Evidence(side, blk.locator, blk.text) for blk in blocks if id(blk) in spare]
         return changed, []
     sm = difflib.SequenceMatcher(a=norm_a, b=norm_b, autojunk=False)
-    for op, i1, i2, j1, j2 in sm.get_opcodes():
-        if op == "equal":
-            continue
-        for side, blocks, other in (("earlier", a[i1:i2], right), ("later", b[j1:j2], left)):
+    ops = [op for op in sm.get_opcodes() if op[0] != "equal"]
+    spare = (_without_counterpart([blk for _, i1, i2, _, _ in ops for blk in a[i1:i2]], left, right)
+             | _without_counterpart([blk for _, _, _, j1, j2 in ops for blk in b[j1:j2]], right, left))
+    for _, i1, i2, j1, j2 in ops:
+        for side, blocks in (("earlier", a[i1:i2]), ("later", b[j1:j2])):
             for blk in blocks:
-                (moved if other[_loose(blk.text)] else changed).append(Evidence(side, blk.locator, blk.text))
+                (changed if id(blk) in spare else moved).append(Evidence(side, blk.locator, blk.text))
     return changed, moved
+
+
+def _without_counterpart(blocks: list, own: Counter, other: Counter) -> set[int]:
+    """The `id`s of the blocks among `blocks` that have no counterpart on the other side: for each
+    text, as many as the side has more of it than the other, taken from the end. `blocks` must hold
+    at least that many of each text; the blocks outside an equal run always do, because an equal
+    run pairs one block with one."""
+    spare = {text: n - other[text] for text, n in own.items() if n > other[text]}
+    found = set()
+    for blk in reversed(blocks):
+        text = _loose(blk.text)
+        if spare.get(text, 0) > 0:
+            spare[text] -= 1
+            found.add(id(blk))
+    return found
 
 
 def _covered(ev: Evidence, explaining: list[DraftFinding]) -> bool:
