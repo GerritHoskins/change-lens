@@ -1,6 +1,7 @@
 """The `extract` stage (03 §2, 03a P5.1; I-2): visible blocks -> ExtractedFacts with exact locators.
 
-Visible blocks are sent in chunks, numbered, as untrusted data. The model returns a `FactList`
+Visible blocks are sent in chunks, numbered, as untrusted data; a block longer than one chunk is
+cut into pieces first (`pieces`). The model returns a `FactList`
 whose facts name a block number and a quote; the quote is located deterministically in that
 block's page text (whitespace-flexible), so every locator is ours and `raw_text` is always the
 exact parsed slice. Facts whose quote cannot be found are dropped and counted, never guessed.
@@ -107,11 +108,38 @@ def cache_key(version_sha256: str, model_config_id: str) -> str:
     return hashlib.sha256(f"{version_sha256}|{PROMPT_HASH}|{model_config_id}".encode()).hexdigest()
 
 
+_SENTENCE_END = re.compile(r"[.!?;:]\s")
+
+
+def pieces(block: Block, limit: int = CHUNK_CHARS) -> list[Block]:
+    """A block of at most `limit` characters as it is; a longer one (a line without a break) in
+    pieces of at most `limit`, so no request grows with the length of one line (LR-32). A piece ends
+    after the last sentence end in its second half, else at the last white space there, else at the
+    limit. Each piece is an exact slice with its own locator, so facts are located as in any block.
+    A sentence cut in two is read in two halves; a fact stated across the cut can be missed."""
+    text, start = block.text, block.locator.char_start
+    if len(text) <= limit:
+        return [block]
+    out, pos = [], 0
+    while pos < len(text):
+        end = min(pos + limit, len(text))
+        if end < len(text):
+            half = pos + limit // 2
+            ends = [m.start() + 1 for m in _SENTENCE_END.finditer(text, half, end)]
+            spaces = [m.start() for m in _WS.finditer(text, half, end + 1)]
+            end = ends[-1] if ends else spaces[-1] if spaces else end
+        piece = text[pos:end].rstrip()
+        out.append(Block(piece, Locator(start + pos, start + pos + len(piece), block.locator.page),
+                         block.hidden, block.hidden_reason))
+        pos = end + len(text[end:]) - len(text[end:].lstrip())
+    return out
+
+
 def chunks(blocks: Sequence[Block], limit: int = CHUNK_CHARS) -> list[list[Block]]:
     out: list[list[Block]] = []
     cur: list[Block] = []
     size = 0
-    for b in blocks:
+    for b in (piece for block in blocks for piece in pieces(block, limit)):
         if cur and size + len(b.text) > limit:
             out.append(cur)
             cur, size = [], 0
