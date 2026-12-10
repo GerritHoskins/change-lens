@@ -148,6 +148,30 @@ def test_over_the_work_limit_the_changed_blocks_are_the_same(monkeypatch):
     assert key(block_diff(a, b)[0]) == key(marker_changed)
 
 
+@pytest.mark.parametrize("work_limit", [None, 0])
+def test_a_repeated_sentence_that_loses_or_gains_a_copy_is_a_difference(monkeypatch, work_limit):
+    """LR-30: the remaining copy on the other side made the lost one count as moved."""
+    from changelens.pipeline import verify as module
+
+    if work_limit is not None:
+        monkeypatch.setattr(module, "MAX_DIFF_WORK", work_limit)
+    twice = ["Scope", "Two review rounds are included", "Design", "- two review rounds are included", "End"]
+    once = ["Scope", "Design", "Two review rounds are included", "End"]
+    for a, b, side in ((twice, once, "earlier"), (once, twice, "later")):
+        changed, moved = block_diff(doc(a), doc(b))
+        assert [(x.side, _plain(x.quote)) for x in changed] == [(side, "two review rounds are included")]
+        assert all(x.quote != changed[0].quote or x.locator != changed[0].locator for x in moved)
+        out = verify([], doc(a), doc(b))
+        assert [x.side for x in out.unexplained] == [side]
+    # The same copies in another order are still only moved.
+    changed, moved = block_diff(doc(twice), doc([twice[3], twice[0], twice[1], twice[2], twice[4]]))
+    assert changed == []
+
+
+def _plain(text):
+    return text.lstrip("- ").casefold()
+
+
 # report -------------------------------------------------------------------------------------------
 
 @pytest.mark.parametrize("change_type,note,words", [
