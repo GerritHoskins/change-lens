@@ -123,6 +123,38 @@ def test_chunks_keep_order_and_respect_the_limit():
     assert ex.chunks([], 100) == []
 
 
+def test_a_block_longer_than_one_request_is_split_into_exact_pieces():
+    """LR-32: one line without a break was sent whole, whatever its length."""
+    sentence = "The agency delivers twelve illustrations. "
+    long_line = (sentence * 30).strip()
+    doc = text_doc(["Scope", long_line, "x" * 250, "End"])
+    parts = ex.chunks(doc.blocks, 100)
+    pieces = [b for p in parts for b in p]
+    assert all(sum(len(b.text) for b in p) <= 100 for p in parts)
+    assert all(doc.slice(b.locator) == b.text and b.text == b.text.strip() for b in pieces)
+    # Nothing but white space is left out, and the order is kept.
+    assert "".join("".join(b.text.split()) for b in pieces) == "".join("".join(doc.pages[0].split()))
+    # Pieces end at a sentence end where there is one, and are cut hard where there is no space.
+    cut = [b.text for b in pieces if b.locator.char_start >= doc.blocks[1].locator.char_start
+           and b.locator.char_end <= doc.blocks[1].locator.char_end]
+    assert len(cut) > 1 and all(t.endswith("illustrations.") and t.startswith("The agency") for t in cut)
+    assert [len(b.text) for b in pieces if set(b.text) == {"x"}] == [100, 100, 50]
+
+
+def test_a_fact_in_a_split_block_is_located_in_its_piece(monkeypatch):
+    monkeypatch.setattr(ex, "CHUNK_CHARS", 60)
+    doc = text_doc(["Budget: EUR 12,000 for the site. " * 3 + "Budget: EUR 15,000 for the film."])
+    parts = ex.chunks(doc.blocks, 60)
+    assert len(parts) > 1 and len(doc.blocks) == 1
+    last = Script(*[{"facts": []}] * (len(parts) - 1), {"facts": [fact(1, "Budget: EUR 15,000 for the film.")]})
+    r = ex.extract(doc, last)
+    assert [f.raw_text for f in r.facts] == ["Budget: EUR 15,000 for the film."] and r.chunks == len(parts)
+    assert all(len(d[1][0]) <= 60 + 4 for d in last.sent)
+    # A quote from an earlier piece is not found from a later one.
+    first = Script({"facts": [fact(1, "Budget: EUR 15,000 for the film.")]}, *[{"facts": []}] * (len(parts) - 1))
+    assert ex.extract(doc, first).facts == []
+
+
 def test_cache_hit_makes_no_call_and_round_trips():
     doc, cache = text_doc(DOC), DictCache()
     first = ex.extract_cached(doc, "sha-a", "cfg", cache, Script({"facts": [fact(2, "EUR 12,000")]}))
