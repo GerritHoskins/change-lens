@@ -1,5 +1,5 @@
 {
- "_note": "Copy for the landing page, direction A (docs/landing-page-handoff.md and the direction A handoff). Brief quotes stay English in both languages. German strings not taken from app/lib/l10n are unreviewed translations. form_note is a placeholder until the legal review. count is the partial-update line; count_review is the line for complete replacement and not sure, shown with second. Held back from demo_points until the legal review clears a discount for feedback for TestFlight testers: \"Giving feedback in the app also qualifies.\" / \"Feedback in der App zählt ebenfalls.\"",
+ "_note": "Copy for the landing page, direction A (docs/landing-page-handoff.md and the direction A handoff). Brief quotes stay English in both languages. German strings not taken from app/lib/l10n are unreviewed translations. form_note: wording approved by the owner on 2026-12-11. count is the partial-update line; count_review is the line for complete replacement and not sure, shown with second. Held back from demo_points until the legal review clears a discount for feedback for TestFlight testers: \"Giving feedback in the app also qualifies.\" / \"Feedback in der App zählt ebenfalls.\"",
  "example": {
   "earlier": [
    "The project budget is €4,800 excluding VAT.",
@@ -129,7 +129,7 @@
   "form_h": "Join the early-bird list",
   "email": "Email address",
   "ph": "you@example.com",
-  "form_note": "We send one email with a link to confirm your address. [Wording of this line is under legal review.]",
+  "form_note": "We send one email with a link to confirm your address.",
   "form_states_note": "form_invalid, form_closed, form_sent and form_failed were added when the page was built (2026-11-22). New and unreviewed, in both languages.",
   "form_invalid": "Enter a valid email address, for example you@example.com.",
   "form_closed": "The list is not open yet. Your address was not saved.",
@@ -143,11 +143,11 @@
   "confirm_failed_h": "This link didn’t work.",
   "confirm_failed": "It may have been used already, or it has expired. If you are not on the list yet, enter your address again.",
   "confirm_failed_link": "Go to the form",
-  "unsubscribe_states_note": "unsubscribed_h, unsubscribed, unsubscribe_failed_h and unsubscribe_failed are the two states the removal link lands on (#unsubscribed, #unsubscribe-failed). Added with the unsubscribe routes (2026-11-22). New and unreviewed, in both languages. The address in square brackets is the placeholder the privacy drafts use; the real contact address replaces it.",
+  "unsubscribe_states_note": "unsubscribed_h, unsubscribed, unsubscribe_failed_h and unsubscribe_failed are the two states the removal link lands on (#unsubscribed, #unsubscribe-failed). Added with the unsubscribe routes (2026-11-22). New and unreviewed, in both languages. The contact address is the one in the imprint (2026-12-11).",
   "unsubscribed_h": "Your address is removed.",
   "unsubscribed": "You are no longer on the early-bird list, and we have deleted your email address.",
   "unsubscribe_failed_h": "This link didn’t work.",
-  "unsubscribe_failed": "Your address was not removed. Open the link from the email again, or write to [CONTACT EMAIL] and we will remove it.",
+  "unsubscribe_failed": "Your address was not removed. Open the link from the email again, or write to contact@pixeltronic.dev and we will remove it.",
   "legal": [
    "Imprint",
    "Privacy policy",
@@ -274,7 +274,7 @@
   "form_h": "Auf die Early-Bird-Liste",
   "email": "E-Mail-Adresse",
   "ph": "du@example.com",
-  "form_note": "Wir senden dir eine E-Mail mit einem Link, um deine Adresse zu bestätigen. [Der Wortlaut dieser Zeile wird noch rechtlich geprüft.]",
+  "form_note": "Wir senden dir eine E-Mail mit einem Link, um deine Adresse zu bestätigen.",
   "form_states_note": "form_invalid, form_closed, form_sent and form_failed were added when the page was built (2026-11-22). New and unreviewed, in both languages.",
   "form_invalid": "Gib eine gültige E-Mail-Adresse ein, zum Beispiel du@example.com.",
   "form_closed": "Die Liste ist noch nicht geöffnet. Deine Adresse wurde nicht gespeichert.",
@@ -288,11 +288,11 @@
   "confirm_failed_h": "Dieser Link hat nicht funktioniert.",
   "confirm_failed": "Er wurde vielleicht schon benutzt oder ist abgelaufen. Wenn du noch nicht auf der Liste stehst, trag deine Adresse noch einmal ein.",
   "confirm_failed_link": "Zum Formular",
-  "unsubscribe_states_note": "unsubscribed_h, unsubscribed, unsubscribe_failed_h and unsubscribe_failed are the two states the removal link lands on (#unsubscribed, #unsubscribe-failed). Added with the unsubscribe routes (2026-11-22). New and unreviewed, in both languages. The address in square brackets is the placeholder the privacy drafts use; the real contact address replaces it.",
+  "unsubscribe_states_note": "unsubscribed_h, unsubscribed, unsubscribe_failed_h and unsubscribe_failed are the two states the removal link lands on (#unsubscribed, #unsubscribe-failed). Added with the unsubscribe routes (2026-11-22). New and unreviewed, in both languages. The contact address is the one in the imprint (2026-12-11).",
   "unsubscribed_h": "Deine Adresse ist entfernt.",
   "unsubscribed": "Du stehst nicht mehr auf der Early-Bird-Liste, und wir haben deine E-Mail-Adresse gelöscht.",
   "unsubscribe_failed_h": "Dieser Link hat nicht funktioniert.",
-  "unsubscribe_failed": "Deine Adresse wurde nicht entfernt. Öffne den Link aus der E-Mail noch einmal oder schreib an [KONTAKT-E-MAIL], dann entfernen wir sie.",
+  "unsubscribe_failed": "Deine Adresse wurde nicht entfernt. Öffne den Link aus der E-Mail noch einmal oder schreib an contact@pixeltronic.dev, dann entfernen wir sie.",
   "legal": [
    "Impressum",
    "Datenschutzerklärung",
