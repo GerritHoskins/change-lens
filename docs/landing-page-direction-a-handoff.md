@@ -96,7 +96,8 @@ Interface text is English or German; brief quotes stay English. German uses "du"
 
 | Where | English | German | Source |
 | --- | --- | --- | --- |
-| Headline | What changed since the last version of the brief, and which changes matter? | Was hat sich seit der letzten Version des Briefings geändert, und welche Änderungen sind wichtig? | `README.md`; German new |
+| Headline (changed 2026-12-11 for search) | Compare two versions of a client brief and see what changed | Zwei Versionen eines Briefings vergleichen und sehen, was sich geändert hat | New, owner's decision; German unreviewed |
+| Line under the headline (the headline until 2026-12-11) | What changed since the last version of the brief, and which changes matter? | Was hat sich seit der letzten Version des Briefings geändert, und welche Änderungen sind wichtig? | `README.md`; German new |
 | Top-bar link | Early-bird list | Early-Bird-Liste | new |
 | Brief card titles | Earlier version / Newer version | Frühere Version / Neuere Version | `earlierVersion`, `newerVersion` |
 | Brief eyebrow | Example · Brief v2 (earlier card) / Example · Brief v3 (newer card) | Beispiel · Brief v2 / Beispiel · Brief v3 | `onbExample` |
@@ -114,7 +115,7 @@ Interface text is English or German; brief quotes stay English. German uses "du"
 | Nothing chosen | Choose an answer above. The findings shown here depend on it. | Wähle oben eine Antwort. Welche Befunde hier stehen, hängt davon ab. | new |
 | Under the findings | The Cedar website brief is a synthetic example. Nothing you choose here is sent anywhere. | Das Briefing „Cedar website“ ist ein erfundenes Beispiel. Deine Auswahl wird nirgendwohin gesendet. | new |
 | Section headings | How it works / What ChangeLens deliberately does not do / The app / Demo period and early bird | So funktioniert es / Was ChangeLens bewusst nicht tut / Die App / Demo-Phase und Early Bird | `README.md`; German new |
-| Four steps and three "does not" points | The README's sentences, unchanged | New translations, in `landing-page-copy.json` | `README.md`; German new |
+| Four steps and three "does not" points | The README's sentences; step 2 reworded for freelancers on 2026-12-11 | New translations, in `landing-page-copy.json` | `README.md`; German new |
 | Under the screenshots | For iOS and Android, in English and German. The screens show the same synthetic Cedar brief. So far, comparisons have been tested on English briefs only. | Für iOS und Android, auf Englisch und Deutsch. Die Bildschirme zeigen dasselbe erfundene Cedar-Briefing. Vergleiche wurden bisher nur mit englischen Briefings getestet. | new; last sentence is `onbStartLanguage` |
 | Demo lines | The demo allows three comparisons per account. / The full version is coming soon. / People on the early-bird list get a discount on the full version. / One discount per person. | Die Demo erlaubt drei Vergleiche pro Konto. / Die Vollversion kommt bald. / Wer auf der Early-Bird-Liste steht, bekommt einen Rabatt auf die Vollversion. / Ein Rabatt pro Person. | new, from the base handoff's decisions. Held back until the legal review clears a discount for feedback for TestFlight testers: "Giving feedback in the app also qualifies." / „Feedback in der App zählt ebenfalls.“ |
 | Form | Join the early-bird list; Email address | Auf die Early-Bird-Liste; E-Mail-Adresse | new |

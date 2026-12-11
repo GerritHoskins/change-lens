@@ -16,7 +16,8 @@
  "en": {
   "lang": "en",
   "nav_list": "Early-bird list",
-  "h1": "What changed since the last version of the brief, and which changes matter?",
+  "h1": "Compare two versions of a client brief and see what changed",
+  "lede": "What changed since the last version of the brief, and which changes matter?",
   "earlier_v": "Earlier version",
   "newer_v": "Newer version",
   "example": "Example",
@@ -74,8 +75,8 @@
     "body": "Pick the earlier and the newer version yourself and say whether the newer one is a complete replacement, a partial update, or unknown. Nothing is preselected, and the order never comes from upload time or file names."
    },
    {
-    "lead": "The backend compares facts.",
-    "body": "It parses both inputs, extracts facts, aligns and compares them, and verifies every quotation against its source before reporting."
+    "lead": "ChangeLens compares the facts.",
+    "body": "It reads both versions, picks out facts such as budget, deadlines and deliverables, compares them, and checks every quotation against its source before reporting."
    },
    {
     "lead": "You review the evidence.",
@@ -86,6 +87,8 @@
     "body": "Confirming, correcting or dismissing a finding is your own review. A correction is saved as a new revision and the original is kept. A client’s approval is a separate record labelled Client approval recorded (not verified by ChangeLens)."
    }
   ],
+  "guide_link_note": "English page only: the guide exists in English only. The link text is the middle part.",
+  "guide_link": ["Doing it by hand? Read ", "how to compare two versions of a client brief", "."],
   "not": "What ChangeLens deliberately does not do",
   "nots": [
    "It does not treat silence as a change. Something a partial update does not mention is neither removed nor reconfirmed.",
@@ -153,14 +156,15 @@
   "foot": "The Cedar website brief on this page is a synthetic example.",
   "nav_page": "Page",
   "nav_legal": "Legal",
-  "page_title": "ChangeLens: see what changed between two versions of a brief",
+  "page_title": "Compare two versions of a client brief | ChangeLens",
   "meta_description": "ChangeLens compares two versions of a client brief and shows what changed, with the quoted passages as evidence. For freelancers and studios, on iOS and Android.",
   "preview_image_alt": "ChangeLens report and finding screens next to the question: What changed since the last version of the brief?"
  },
  "de": {
   "lang": "de",
   "nav_list": "Early-Bird-Liste",
-  "h1": "Was hat sich seit der letzten Version des Briefings geändert, und welche Änderungen sind wichtig?",
+  "h1": "Zwei Versionen eines Briefings vergleichen und sehen, was sich geändert hat",
+  "lede": "Was hat sich seit der letzten Version des Briefings geändert, und welche Änderungen sind wichtig?",
   "earlier_v": "Frühere Version",
   "newer_v": "Neuere Version",
   "example": "Beispiel",
@@ -218,8 +222,8 @@
     "body": "Du wählst selbst die frühere und die neuere Version und gibst an, ob die neuere ein vollständiger Ersatz ist, eine teilweise Aktualisierung oder ob das unklar ist. Nichts ist vorausgewählt, und die Reihenfolge ergibt sich nie aus Upload-Zeit oder Dateinamen."
    },
    {
-    "lead": "Das Backend vergleicht Fakten.",
-    "body": "Es liest beide Eingaben ein, extrahiert Fakten, ordnet sie einander zu, vergleicht sie und prüft jedes Zitat gegen seine Quelle, bevor es etwas meldet."
+    "lead": "ChangeLens vergleicht die Fakten.",
+    "body": "Es liest beide Versionen, sucht Fakten wie Budget, Fristen und Leistungen heraus, vergleicht sie und prüft jedes Zitat gegen seine Quelle, bevor es etwas meldet."
    },
    {
     "lead": "Du prüfst die Belege.",
@@ -297,7 +301,7 @@
   "foot": "Das Cedar-Briefing auf dieser Seite ist ein erfundenes Beispiel.",
   "nav_page": "Seite",
   "nav_legal": "Rechtliches",
-  "page_title": "ChangeLens: Was sich zwischen zwei Briefing-Versionen geändert hat",
+  "page_title": "Zwei Briefing-Versionen vergleichen | ChangeLens",
   "meta_description": "ChangeLens vergleicht zwei Versionen eines Kunden-Briefings und zeigt, was sich geändert hat, mit zitierten Textstellen als Beleg. Für Freelancer und Studios.",
   "preview_image_alt": "Bericht und Befund in ChangeLens neben der Frage: Was hat sich seit der letzten Version des Briefings geändert?"
  }
