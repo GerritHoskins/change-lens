@@ -1,5 +1,5 @@
 {
- "_note": "Copy for the landing page, direction A (docs/landing-page-handoff.md and the direction A handoff). Brief quotes stay English in both languages. German strings not taken from app/lib/l10n are unreviewed translations. form_note is a placeholder until the legal review. count is the partial-update line; count_review is the line for complete replacement and not sure, shown with second. Held back from demo_points until the legal review clears a discount for feedback for TestFlight testers: \"Giving feedback in the app also qualifies.\" / \"Feedback in der App zählt ebenfalls.\"",
+ "_note": "Copy for the landing page, direction A (docs/landing-page-handoff.md and the direction A handoff). Brief quotes stay English in both languages. German strings not taken from app/lib/l10n are unreviewed translations. form_note: wording approved by the owner on 2026-12-11. count is the partial-update line; count_review is the line for complete replacement and not sure, shown with second. Held back from demo_points until the legal review clears a discount for feedback for TestFlight testers: \"Giving feedback in the app also qualifies.\" / \"Feedback in der App zählt ebenfalls.\"",
  "example": {
   "earlier": [
    "The project budget is €4,800 excluding VAT.",
@@ -16,7 +16,8 @@
  "en": {
   "lang": "en",
   "nav_list": "Early-bird list",
-  "h1": "What changed since the last version of the brief, and which changes matter?",
+  "h1": "Compare two versions of a client brief and see what changed",
+  "lede": "What changed since the last version of the brief, and which changes matter?",
   "earlier_v": "Earlier version",
   "newer_v": "Newer version",
   "example": "Example",
@@ -74,8 +75,8 @@
     "body": "Pick the earlier and the newer version yourself and say whether the newer one is a complete replacement, a partial update, or unknown. Nothing is preselected, and the order never comes from upload time or file names."
    },
    {
-    "lead": "The backend compares facts.",
-    "body": "It parses both inputs, extracts facts, aligns and compares them, and verifies every quotation against its source before reporting."
+    "lead": "ChangeLens compares the facts.",
+    "body": "It reads both versions, picks out facts such as budget, deadlines and deliverables, compares them, and checks every quotation against its source before reporting."
    },
    {
     "lead": "You review the evidence.",
@@ -86,6 +87,8 @@
     "body": "Confirming, correcting or dismissing a finding is your own review. A correction is saved as a new revision and the original is kept. A client’s approval is a separate record labelled Client approval recorded (not verified by ChangeLens)."
    }
   ],
+  "guide_link_note": "English page only: the guide exists in English only. The link text is the middle part.",
+  "guide_link": ["Doing it by hand? Read ", "how to compare two versions of a client brief", "."],
   "not": "What ChangeLens deliberately does not do",
   "nots": [
    "It does not treat silence as a change. Something a partial update does not mention is neither removed nor reconfirmed.",
@@ -126,7 +129,7 @@
   "form_h": "Join the early-bird list",
   "email": "Email address",
   "ph": "you@example.com",
-  "form_note": "We send one email with a link to confirm your address. [Wording of this line is under legal review.]",
+  "form_note": "We send one email with a link to confirm your address.",
   "form_states_note": "form_invalid, form_closed, form_sent and form_failed were added when the page was built (2026-11-22). New and unreviewed, in both languages.",
   "form_invalid": "Enter a valid email address, for example you@example.com.",
   "form_closed": "The list is not open yet. Your address was not saved.",
@@ -140,11 +143,11 @@
   "confirm_failed_h": "This link didn’t work.",
   "confirm_failed": "It may have been used already, or it has expired. If you are not on the list yet, enter your address again.",
   "confirm_failed_link": "Go to the form",
-  "unsubscribe_states_note": "unsubscribed_h, unsubscribed, unsubscribe_failed_h and unsubscribe_failed are the two states the removal link lands on (#unsubscribed, #unsubscribe-failed). Added with the unsubscribe routes (2026-11-22). New and unreviewed, in both languages. The address in square brackets is the placeholder the privacy drafts use; the real contact address replaces it.",
+  "unsubscribe_states_note": "unsubscribed_h, unsubscribed, unsubscribe_failed_h and unsubscribe_failed are the two states the removal link lands on (#unsubscribed, #unsubscribe-failed). Added with the unsubscribe routes (2026-11-22). New and unreviewed, in both languages. The contact address is the one in the imprint (2026-12-11).",
   "unsubscribed_h": "Your address is removed.",
   "unsubscribed": "You are no longer on the early-bird list, and we have deleted your email address.",
   "unsubscribe_failed_h": "This link didn’t work.",
-  "unsubscribe_failed": "Your address was not removed. Open the link from the email again, or write to [CONTACT EMAIL] and we will remove it.",
+  "unsubscribe_failed": "Your address was not removed. Open the link from the email again, or write to contact@pixeltronic.dev and we will remove it.",
   "legal": [
    "Imprint",
    "Privacy policy",
@@ -153,14 +156,15 @@
   "foot": "The Cedar website brief on this page is a synthetic example.",
   "nav_page": "Page",
   "nav_legal": "Legal",
-  "page_title": "ChangeLens: see what changed between two versions of a brief",
+  "page_title": "Compare two versions of a client brief | ChangeLens",
   "meta_description": "ChangeLens compares two versions of a client brief and shows what changed, with the quoted passages as evidence. For freelancers and studios, on iOS and Android.",
   "preview_image_alt": "ChangeLens report and finding screens next to the question: What changed since the last version of the brief?"
  },
  "de": {
   "lang": "de",
   "nav_list": "Early-Bird-Liste",
-  "h1": "Was hat sich seit der letzten Version des Briefings geändert, und welche Änderungen sind wichtig?",
+  "h1": "Zwei Versionen eines Briefings vergleichen und sehen, was sich geändert hat",
+  "lede": "Was hat sich seit der letzten Version des Briefings geändert, und welche Änderungen sind wichtig?",
   "earlier_v": "Frühere Version",
   "newer_v": "Neuere Version",
   "example": "Beispiel",
@@ -218,8 +222,8 @@
     "body": "Du wählst selbst die frühere und die neuere Version und gibst an, ob die neuere ein vollständiger Ersatz ist, eine teilweise Aktualisierung oder ob das unklar ist. Nichts ist vorausgewählt, und die Reihenfolge ergibt sich nie aus Upload-Zeit oder Dateinamen."
    },
    {
-    "lead": "Das Backend vergleicht Fakten.",
-    "body": "Es liest beide Eingaben ein, extrahiert Fakten, ordnet sie einander zu, vergleicht sie und prüft jedes Zitat gegen seine Quelle, bevor es etwas meldet."
+    "lead": "ChangeLens vergleicht die Fakten.",
+    "body": "Es liest beide Versionen, sucht Fakten wie Budget, Fristen und Leistungen heraus, vergleicht sie und prüft jedes Zitat gegen seine Quelle, bevor es etwas meldet."
    },
    {
     "lead": "Du prüfst die Belege.",
@@ -270,7 +274,7 @@
   "form_h": "Auf die Early-Bird-Liste",
   "email": "E-Mail-Adresse",
   "ph": "du@example.com",
-  "form_note": "Wir senden dir eine E-Mail mit einem Link, um deine Adresse zu bestätigen. [Der Wortlaut dieser Zeile wird noch rechtlich geprüft.]",
+  "form_note": "Wir senden dir eine E-Mail mit einem Link, um deine Adresse zu bestätigen.",
   "form_states_note": "form_invalid, form_closed, form_sent and form_failed were added when the page was built (2026-11-22). New and unreviewed, in both languages.",
   "form_invalid": "Gib eine gültige E-Mail-Adresse ein, zum Beispiel du@example.com.",
   "form_closed": "Die Liste ist noch nicht geöffnet. Deine Adresse wurde nicht gespeichert.",
@@ -284,11 +288,11 @@
   "confirm_failed_h": "Dieser Link hat nicht funktioniert.",
   "confirm_failed": "Er wurde vielleicht schon benutzt oder ist abgelaufen. Wenn du noch nicht auf der Liste stehst, trag deine Adresse noch einmal ein.",
   "confirm_failed_link": "Zum Formular",
-  "unsubscribe_states_note": "unsubscribed_h, unsubscribed, unsubscribe_failed_h and unsubscribe_failed are the two states the removal link lands on (#unsubscribed, #unsubscribe-failed). Added with the unsubscribe routes (2026-11-22). New and unreviewed, in both languages. The address in square brackets is the placeholder the privacy drafts use; the real contact address replaces it.",
+  "unsubscribe_states_note": "unsubscribed_h, unsubscribed, unsubscribe_failed_h and unsubscribe_failed are the two states the removal link lands on (#unsubscribed, #unsubscribe-failed). Added with the unsubscribe routes (2026-11-22). New and unreviewed, in both languages. The contact address is the one in the imprint (2026-12-11).",
   "unsubscribed_h": "Deine Adresse ist entfernt.",
   "unsubscribed": "Du stehst nicht mehr auf der Early-Bird-Liste, und wir haben deine E-Mail-Adresse gelöscht.",
   "unsubscribe_failed_h": "Dieser Link hat nicht funktioniert.",
-  "unsubscribe_failed": "Deine Adresse wurde nicht entfernt. Öffne den Link aus der E-Mail noch einmal oder schreib an [KONTAKT-E-MAIL], dann entfernen wir sie.",
+  "unsubscribe_failed": "Deine Adresse wurde nicht entfernt. Öffne den Link aus der E-Mail noch einmal oder schreib an contact@pixeltronic.dev, dann entfernen wir sie.",
   "legal": [
    "Impressum",
    "Datenschutzerklärung",
@@ -297,7 +301,7 @@
   "foot": "Das Cedar-Briefing auf dieser Seite ist ein erfundenes Beispiel.",
   "nav_page": "Seite",
   "nav_legal": "Rechtliches",
-  "page_title": "ChangeLens: Was sich zwischen zwei Briefing-Versionen geändert hat",
+  "page_title": "Zwei Briefing-Versionen vergleichen | ChangeLens",
   "meta_description": "ChangeLens vergleicht zwei Versionen eines Kunden-Briefings und zeigt, was sich geändert hat, mit zitierten Textstellen als Beleg. Für Freelancer und Studios.",
   "preview_image_alt": "Bericht und Befund in ChangeLens neben der Frage: Was hat sich seit der letzten Version des Briefings geändert?"
  }

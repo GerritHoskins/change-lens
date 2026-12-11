@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ChangeLens: see what changed between two versions of a brief</title>
+<title>Compare two versions of a client brief | ChangeLens</title>
 <meta name="description" content="ChangeLens compares two versions of a client brief and shows what changed, with the quoted passages as evidence. For freelancers and studios, on iOS and Android.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ChangeLens">
-<meta property="og:title" content="ChangeLens: see what changed between two versions of a brief">
+<meta property="og:title" content="Compare two versions of a client brief | ChangeLens">
 <meta property="og:description" content="ChangeLens compares two versions of a client brief and shows what changed, with the quoted passages as evidence. For freelancers and studios, on iOS and Android.">
 <meta property="og:url" content="https://changelens.pixeltronic.dev/">
 <meta property="og:locale" content="en_US">
@@ -76,13 +76,16 @@
   </div>
   <div class="notice" id="unsubscribe-failed">
     <div class="wrap">
-      <p class="msg msg-warning msg-banner"><span><strong>This link didn’t work.</strong> Your address was not removed. Open the link from the email again, or write to [CONTACT EMAIL] and we will remove it.</span></p>
+      <p class="msg msg-warning msg-banner"><span><strong>This link didn’t work.</strong> Your address was not removed. Open the link from the email again, or write to contact@pixeltronic.dev and we will remove it.</span></p>
     </div>
   </div>
 
   <section class="hero">
     <div class="wrap">
-      <h1>What changed since the last version of the brief, and which changes matter?</h1>
+      <div class="headline">
+        <h1>Compare two versions of a client brief and see what changed</h1>
+        <p class="lede">What changed since the last version of the brief, and which changes matter?</p>
+      </div>
 
       <div class="briefs">
         <article class="brief" aria-label="Earlier version, Brief v2">
@@ -215,8 +218,8 @@
         </li>
         <li class="card step">
           <span class="step-number" aria-hidden="true">2</span>
-          <h3>The backend compares facts.</h3>
-          <p>It parses both inputs, extracts facts, aligns and compares them, and verifies every quotation against its source before reporting.</p>
+          <h3>ChangeLens compares the facts.</h3>
+          <p>It reads both versions, picks out facts such as budget, deadlines and deliverables, compares them, and checks every quotation against its source before reporting.</p>
         </li>
         <li class="card step">
           <span class="step-number" aria-hidden="true">3</span>
@@ -229,6 +232,7 @@
           <p>Confirming, correcting or dismissing a finding is your own review. A correction is saved as a new revision and the original is kept. A client’s approval is a separate record labelled Client approval recorded (not verified by ChangeLens).</p>
         </li>
       </ol>
+      <p>Doing it by hand? Read <a href="guides/compare-client-brief-versions/">how to compare two versions of a client brief</a>.</p>
     </div>
   </section>
 
@@ -295,7 +299,7 @@
           </div>
           <button class="pill" type="submit" disabled data-umami-event="list-cta" data-umami-event-place="form">Join the list</button>
           <div class="form-status" id="eb-status" role="status"><p class="msg msg-info msg-banner">This form needs JavaScript.</p></div>
-          <p class="meta" id="eb-note">We send one email with a link to confirm your address. [Wording of this line is under legal review.]</p>
+          <p class="meta" id="eb-note">We send one email with a link to confirm your address.</p>
           <template id="eb-msg-closed"><p class="msg msg-info msg-banner">The list is not open yet. Your address was not saved.</p></template>
           <template id="eb-msg-sent"><p class="msg msg-info msg-banner">Check your inbox. We sent you a link to confirm your address.</p></template>
           <template id="eb-msg-failed"><p class="msg msg-error msg-banner">That didn’t work. Check your connection and try again.</p></template>

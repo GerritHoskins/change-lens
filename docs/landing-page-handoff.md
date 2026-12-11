@@ -53,7 +53,7 @@ The visual system is Calm Bold, unchanged: read [`DESIGN.md`](../DESIGN.md) befo
 **First viewport, desktop (1440 wide).**
 
 - Top bar: the Logo D lockup at the left; the language switch (EN / DE) and one ink text link to the early-bird form at the right. No other navigation.
-- Headline in the `display` role: the product question from the README, "What changed since the last version of the brief, and which changes matter?"
+- Headline in the `display` role: "Compare two versions of a client brief and see what changed" (since 2026-12-11, so the page names what people search for). The product question from the README, "What changed since the last version of the brief, and which changes matter?", is the line under it.
 - Under it, two brief cards side by side: the earlier version as a `surface` card, the newer version filled with `marker`, as on the app's Compare screen. Each shows a short excerpt of the sample brief. The newer excerpt is silent about one item the earlier one names.
 - Under the cards, the scope question with three radio rows, nothing preselected, in the app's wording (`scopeComplete`, `scopePartial`, `scopeUnknown` in `app/lib/l10n/app_en.arb` and `app_de.arb`).
 - Choosing an answer reveals the findings for that scope below the question: the changed items as topic-coloured tiles with their quoted passages, and for the silent item a different result per scope. Complete replacement: the item is no longer in the brief, shown as needing review, never as cancelled. Partial update: it is reported as "Not addressed", neither removed nor reconfirmed, on a plain card (the app's `defScopePartial`). Unknown: it stays uncertain, with the dashed `review` border and the "?" disc.
