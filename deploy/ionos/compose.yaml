@@ -62,7 +62,7 @@ services:
     logging: *logging
 
   postgres:
-    image: postgres:16.16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
+    image: postgres:16.16-alpine@sha256:38fc304aa5b136f221507ef048367b45c83eb46f171b72bb944de128966a79d6
     env_file: /etc/changelens/postgres.env
     # A new volume mounts root-owned; the archive directory must belong to postgres (uid 70, as in the backup
     # image) before the server starts.
