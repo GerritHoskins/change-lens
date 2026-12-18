@@ -1,6 +1,6 @@
 # The ChangeLens backend image: api, worker, retention and the one-off database tools (I-8 S7).
 # Build context: backend/. Dependencies install from hash-pinned wheels only (requirements.txt).
-FROM python:3.14.10-slim-bookworm@sha256:e60ad028afdcdd14772a3d46decf0eaf616720f9102aeb4397a2045ff6718c3d
+FROM python:3.14.11-slim-bookworm@sha256:b295aff0442bf828c71e01c8e6f4eab2076635fd84acc31099132efda6baffb7
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
