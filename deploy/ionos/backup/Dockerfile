@@ -1,6 +1,6 @@
 # Backup job and restore test (I-8 S7 §3.3): Postgres 16 client tools, rclone for IONOS Object Storage and
 # age for encryption. Same Postgres image as the database, so pg_basebackup and the server versions match.
-FROM postgres:16.16-alpine@sha256:38fc304aa5b136f221507ef048367b45c83eb46f171b72bb944de128966a79d6
+FROM postgres:16.16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
 
 RUN apk add --no-cache rclone age \
  && mkdir -p /work /restore /etc/rclone \
