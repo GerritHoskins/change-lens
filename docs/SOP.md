@@ -41,7 +41,7 @@ The backend stage (I-22) creates `backend/.venv/` if necessary, reinstalls `back
 cd backend; docker compose up -d --wait; .venv\Scripts\python -m pytest tests/integration -q -rs
 ```
 
-A third workflow, `.github/workflows/dependency-audit.yml`, audits every hash-pinned requirements file with `pip-audit` on push, on pull request and every Monday. A known vulnerability in any of them fails it. Its own tool is pinned in `scripts/ci/requirements-audit.txt`. `.github/dependabot.yml` proposes updates for the SHA-pinned actions and the digest-pinned images.
+A third workflow, `.github/workflows/dependency-audit.yml`, audits every hash-pinned requirements file with `pip-audit` on push, on pull request and every Monday. A known vulnerability in any of them fails it, except one temporary exception named in the workflow: CVE-2026-137940 in Pillow 13.0.0, for the test and evaluation files only, until a fixed Pillow is released. Its own tool is pinned in `scripts/ci/requirements-audit.txt`. `.github/dependabot.yml` proposes updates for the SHA-pinned actions and the digest-pinned images.
 
 Run `.venv/Scripts/python scripts/eval/probe_label_rounds.py` to repeat the option A mutation probes. It first requires the full synthetic suite to pass, then tests 21 deliberate regressions in disposable copies; every probe must fail the same complete suite. It changes no worktree source or private data.
 
